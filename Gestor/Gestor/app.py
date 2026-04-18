@@ -15,7 +15,7 @@ def registrar():
 
 @app.route('/inicio')
 def inicio():
-    return render_template('tareas.html', active_page='inicio')
+    return render_template('inicio.html', active_page='inicio')
 
 @app.route('/login', methods=['POST'])
 def login():
@@ -25,9 +25,6 @@ def login():
 
 @app.route('/tareas')
 def tareas():
-    if 'usuario' not in session:
-        flash("Debes iniciar sesión primero")
-        return redirect(url_for('inicio'))
 
     return render_template('tareas.html', active_page='tareas')
 
@@ -36,6 +33,10 @@ def logout():
     session.pop('usuario', None)
     flash("Sesión cerrada")
     return redirect(url_for('registro'))
+
+@app.route('/recuperar')
+def recuperar():
+    return render_template('recuperar.html', active_page='recuperar')
 
 if __name__ == '__main__':
     app.run(debug=True)
